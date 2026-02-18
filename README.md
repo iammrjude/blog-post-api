@@ -124,17 +124,19 @@ sqlx-cli 0.8.6
 ```bash
 docker run -d \
   --name postgres-db \
-  -e POSTGRES_USER=postgres
+  -e POSTGRES_USER=postgres \
   -e POSTGRES_PASSWORD=password \
   -e POSTGRES_DB=axum_server \
-  -p 5432:5432
-  -v postgres-data:/var/lib/postgresql/
-  postgres:15
+  -p 5432:5432 \
+  -v postgres-data:/var/lib/postgresql/data \
+  postgres:16
 ```
 
 ### Connection String
 
 `postgres://postgres:password@localhost:5432/axum_server`
+
+`postgres://postgres:12345@localhost:5432/axum_server`
 
 Next we need to run a migration:
 
@@ -149,9 +151,11 @@ Create a migration for authors and post named `authorPost.sql`
 
 Run the command: `sqlx migrate add authorPost`
 
+Then run the command: `sqlx migrate run`
+
 Inside the `authorPost.sql` we have a table for `authors` and a table for `posts`
 
-Connect to database using psql: `psql -h localhost -p 5432 -U postgres -d axum_server` or `psql postgresql://postgres:password@localhost:5432/axum_server`
+Connect to database using psql: `psql -h localhost -p 5432 -U postgres -d axum_server` or `psql postgresql://postgres:password@localhost:5432/axum_server` or `psql postgresql://postgres:12345@localhost:5432/axum_server`
 
 Display all the tables in the database: `\dt`
 
