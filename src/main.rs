@@ -29,7 +29,15 @@ use tokio::{net::TcpListener, sync::RwLock};
 // We should not manage everything in the handler we should break the handler down into services.
 // Then we should have models. Models like Author, etc
 // Learn how use the crate `secrecy` to handle environment variables
-// Implement with sqlx
+// Implement with sqlx using Postgres.
+// We should have a database connection pool and we should use
+// that connection pool in our services to interact with the database.
+// We should also implement database migrations using `sqlx`.
+// Using SQLx we will need to write the raw SQL queries to interact with the database,
+// and we should use the `sqlx::query!` macro to ensure that our queries are type-safe and efficient.
+// Read about DTO (Data Transfer Object) pattern and how to use it in Rust to define the structure of the data that we will be sending and receiving in our API.
+// Read about tracing and logging in Rust, and how to use the `tracing` crate to add structured logging to our API for better observability and debugging.
+// use `tracing` and `tracing_subscriber` to set up logging and tracing in our application, and use it to log important events and errors in our API for better visibility and troubleshooting.
 
 // Blog post structure
 #[derive(Debug, Clone, Serialize, Deserialize)]
